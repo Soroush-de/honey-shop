@@ -1,0 +1,40 @@
+@import "tailwindcss";
+@import "@heroui/styles";
+
+@theme inline {
+  --color-cream: #fbf4e4;
+  --color-cream-2: #f5e8c8;
+  --color-honey: #e9a21b;
+  --color-honey-deep: #c97f0a;
+  --color-honey-light: #f7d57e;
+  --color-brown: #3a2414;
+  --color-brown-soft: #6b4a32;
+  --font-sans: "Vazirmatn Variable", system-ui, sans-serif;
+  --font-display: "Markazi Text", "Vazirmatn Variable", serif;
+}
+
+html {
+  background: var(--color-cream);
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-brown);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* الگوی شش‌ضلعی ظریف برای پس‌زمینه */
+.bg-hex {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100'%3E%3Cpath d='M28 66L0 50L0 16L28 0L56 16L56 50L28 66ZM28 100L0 84L0 50L28 34L56 50L56 84L28 100Z' fill='none' stroke='%23e9a21b' stroke-opacity='.22' stroke-width='1.2'/%3E%3C/svg%3E");
+}
+
+.hex-clip {
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+  }
+}
