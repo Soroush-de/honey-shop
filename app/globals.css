@@ -38,3 +38,15 @@ body {
     animation-duration: 0.001ms !important;
   }
 }
+
+/* اسکرول مرحله‌ای صفحه‌ی journey: هر اسکرول یک بخش */
+html.journey-snap {
+  scroll-snap-type: y mandatory;
+}
+.snap-sec {
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+.snap-end-sec {
+  scroll-snap-align: end;
+}

@@ -11,20 +11,6 @@ const hex = (cx: number, cy: number, r: number) =>
     return `${(cx + r * Math.cos(a)).toFixed(1)},${(cy + r * Math.sin(a)).toFixed(1)}`;
   }).join(" ");
 
-/** شیشه‌ی ساده در مختصات محلی ۱۰۰×۱۲۰ */
-function Jar({ x, y, s = 1 }: { x: number; y: number; s?: number }) {
-  return (
-    <g transform={`translate(${x} ${y}) scale(${s})`}>
-      <rect y="22" width="100" height="98" rx="16" fill="#fff" fillOpacity=".55" stroke={C.brown} strokeOpacity=".2" strokeWidth="2" />
-      <rect x="6" y="44" width="88" height="70" rx="10" fill={C.honey} />
-      <rect x="22" y="62" width="56" height="38" rx="6" fill={C.cream} />
-      <polygon points={hex(50, 81, 10)} fill={C.brown} />
-      <rect x="-4" y="2" width="108" height="26" rx="7" fill="#d9a93a" />
-      <path d="M12 52v52" stroke="#fff" strokeOpacity=".5" strokeWidth="4" strokeLinecap="round" />
-    </g>
-  );
-}
-
 /* ۱) گل */
 export function FlowerScene({ className }: P) {
   return (
@@ -79,18 +65,20 @@ export function HarvestScene({ className }: P) {
   ];
   return (
     <svg viewBox="0 0 300 260" className={className} aria-hidden>
-      <defs><clipPath id="bowlclip"><path d="M95 190H205V222a22 22 0 0 1-22 22H117a22 22 0 0 1-22-22Z" /></clipPath></defs>
+      <defs><linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={C.light} /><stop offset="1" stopColor={C.deep} /></linearGradient><clipPath id="bowlclip"><path d="M95 190H205V222a22 22 0 0 1-22 22H117a22 22 0 0 1-22-22Z" /></clipPath></defs>
       <rect x="70" y="24" width="160" height="96" rx="8" fill={C.cream} stroke={C.soft} strokeWidth="5" />
       {rows.map((r) => Array.from({ length: r.n }, (_, i) => (
-        <polygon key={`${r.y}${i}`} points={hex(150 + (i - r.o) * 24.2, r.y, 13)} fill={C.honey} />
+        <polygon key={`${r.y}${i}`} points={hex(150 + (i - r.o) * 24.2, r.y, 13)} fill="url(#hg)" stroke={C.deep} strokeWidth="1" />
       )))}
-      <rect x="147" y="116" width="6" height="22" rx="3" fill={C.honey} />
+      <rect x="70" y="24" width="160" height="96" rx="8" fill="#fff" fillOpacity=".12" />
+      <path d="M80 34h60" stroke="#fff" strokeOpacity=".5" strokeWidth="3" strokeLinecap="round" />
+      <path d="M144 118c2 6 4 10 3 16h6c-1-6 1-10 3-16Z" fill="url(#hg)" />
       {[0, 1].map((i) => (
         <motion.circle key={i} cx="150" cy="138" r="5" fill={C.honey} animate={{ y: [0, 62], opacity: [1, 1, 0] }} transition={{ duration: 1.3, delay: i * 0.65, repeat: Infinity, ease: "easeIn" }} />
       ))}
       <path d="M95 190H205V222a22 22 0 0 1-22 22H117a22 22 0 0 1-22-22Z" fill="#fff" fillOpacity=".55" stroke={C.brown} strokeOpacity=".2" strokeWidth="2" />
       <g clipPath="url(#bowlclip)">
-        <motion.rect x="90" width="120" fill={C.honey} animate={{ y: [240, 204], height: [10, 46] }} transition={{ duration: 5, repeat: Infinity, ease: "linear" }} />
+        <motion.rect x="90" width="120" fill="url(#hg)" animate={{ y: [240, 204], height: [10, 46] }} transition={{ duration: 5, repeat: Infinity, ease: "linear" }} />
       </g>
     </svg>
   );
@@ -113,43 +101,6 @@ export function PackScene({ className }: P) {
           <path d="M150 160c0 0-5 6-5 9a5 5 0 0 0 10 0c0-3-5-9-5-9Z" fill={C.honey} />
         </motion.g>
       </motion.g>
-    </svg>
-  );
-}
-
-/* ۵) ارسال: کامیون با جعبه */
-export function ShipScene({ className }: P) {
-  return (
-    <svg viewBox="0 0 300 260" className={className} aria-hidden>
-      <rect x="0" y="226" width="300" height="6" rx="3" fill={C.soft} opacity=".3" />
-      <path d="M0 250h300" stroke={C.soft} strokeOpacity=".3" strokeWidth="3" strokeDasharray="18 16" />
-      <motion.g animate={{ x: [-190, 0, 0, 190], opacity: [0, 1, 1, 0] }} transition={{ duration: 7, repeat: Infinity, ease: "easeInOut", times: [0, 0.35, 0.65, 1] }}>
-        <rect x="48" y="128" width="116" height="86" rx="8" fill={C.light} stroke={C.soft} strokeWidth="3" />
-        <polygon points={hex(106, 171, 20)} fill={C.brown} />
-        <path d="M106 160c0 0-8 9-8 14a8 8 0 0 0 16 0c0-5-8-14-8-14Z" fill={C.honey} />
-        <path d="M164 156h36l26 30v28h-62Z" fill={C.brown} />
-        <path d="M172 164h24l14 18h-38Z" fill={C.cream} opacity=".85" />
-        {[88, 200].map((cx) => (<g key={cx}><circle cx={cx} cy="218" r="15" fill={C.brown} stroke={C.cream} strokeWidth="3" /><circle cx={cx} cy="218" r="4" fill={C.cream} /></g>))}
-      </motion.g>
-    </svg>
-  );
-}
-
-/* ۶) تحویل: صبحانه روی میز */
-export function TableScene({ className }: P) {
-  return (
-    <svg viewBox="0 0 300 260" className={className} aria-hidden>
-      <circle cx="240" cy="60" r="34" fill={C.light} opacity=".7" />
-      <rect x="10" y="212" width="280" height="14" rx="7" fill={C.soft} />
-      <Jar x={52} y={92} />
-      <ellipse cx="205" cy="210" rx="46" ry="7" fill={C.cream} stroke={C.soft} strokeOpacity=".4" />
-      <rect x="170" y="172" width="70" height="36" rx="14" fill={C.cream2} stroke={C.honey} strokeWidth="2" />
-      <path d="M174 180h62c0 8-6 8-10 8s-6 12-12 12-6-10-12-10-8 8-12 8-8-8-12-8-4-10-4-10Z" fill={C.honey} />
-      {[0, 1, 2].map((i) => (
-        <motion.path key={i} d={`M${262 + i * 8} 168c-5-8 5-12 0-20`} stroke={C.soft} strokeWidth="2.5" fill="none" strokeLinecap="round"
-          animate={{ y: [0, -14], opacity: [0, 0.7, 0] }} transition={{ duration: 2.4, delay: i * 0.5, repeat: Infinity, ease: "easeOut" }} />
-      ))}
-      <rect x="254" y="172" width="34" height="38" rx="8" fill={C.cream} stroke={C.soft} strokeOpacity=".6" strokeWidth="2" />
     </svg>
   );
 }

@@ -1,10 +1,11 @@
 import Link from "next/link";
 import Logo from "./Logo";
 import DripEdge from "./DripEdge";
+import CartLink from "./shop/CartLink";
 
 const links = [
   { href: "/#why", label: "چرا ما" },
-  { href: "/#products", label: "محصولات" },
+  { href: "/products", label: "محصولات" },
   { href: "/#story", label: "داستان ما" },
 ];
 
@@ -19,9 +20,12 @@ export default function Header() {
             <a key={l.href} href={l.href} className="transition-opacity hover:opacity-60">{l.label}</a>
           ))}
         </nav>
-        <Link href="/#products" className="rounded-full bg-brown px-5 py-2 text-sm font-medium text-cream shadow-[0_6px_16px_-6px_rgba(58,36,20,.6)] transition-transform hover:-translate-y-0.5">
-          خرید عسل
-        </Link>
+        <div className="flex items-center gap-2">
+          <CartLink />
+          <Link href="/products" className="rounded-full bg-brown px-5 py-2 text-sm font-medium text-cream shadow-[0_6px_16px_-6px_rgba(58,36,20,.6)] transition-transform hover:-translate-y-0.5">
+            خرید عسل
+          </Link>
+        </div>
       </div>
     </header>
   );

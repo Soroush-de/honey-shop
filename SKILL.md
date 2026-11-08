@@ -5,7 +5,7 @@ description: ساختار، قراردادها و قواعد پروژه‌ی ف�
 
 # پروژه‌ی عسل «الهه»
 
-سایت فروش عسل، فارسی و RTL. هدف: ظاهر تمیز، گرم و خاص (کرم، کهربایی، قهوه‌ای)، با انیمیشن اسکرول سبک. **صفحه‌ی اصلی و صفحه‌ی «مسیر عسل» (`/journey`) انجام شده؛ صفحه‌ی محصول، سبد خرید و پرداخت هنوز ساخته نشده.**
+سایت فروش عسل، فارسی و RTL. هدف: ظاهر تمیز، گرم و خاص (کرم، کهربایی، قهوه‌ای)، با انیمیشن اسکرول سبک. **صفحه‌ی اصلی و «مسیر عسل» (`/journey`) انجام شده؛ محصولات (`/products`, `/products/[slug]`) و سبد خرید (`/cart`) انجام شده؛ پرداخت آنلاین ساخته نشده (دکمه غیرفعال).**
 
 ## قواعد کلی (قبل از هر کاری)
 - تغییرها کوچک و دقیق باشند. بازنویسی کلی، انتزاع اضافه و کتابخانه‌ی جدید بدون دلیل ممنوع.
@@ -26,23 +26,29 @@ npm run lint
 app/
   layout.tsx        فونت‌ها، lang="fa" dir="rtl"، SmoothScroll
   globals.css       توکن‌های رنگ/فونت (@theme)، @heroui/styles، .bg-hex، .hex-clip
-  page.tsx          صفحه‌ی اصلی: Header + main(BeeTrail + سکشن‌ها) + Footer
-  journey/page.tsx  صفحه‌ی «مسیر عسل»: Header + Journey + Footer
+  page.tsx          صفحه‌ی اصلی: Header + main(سکشن‌ها) + Footer
+  products/page.tsx, products/[slug]/page.tsx (cacheComponents: params فقط داخل Suspense await شود), cart/page.tsx
+  journey/page.tsx  صفحه‌ی «مسیر عسل»: Journey (+ Footer) — بدون Header؛ نوار بالای خودش را دارد
 components/
+  shop/             ProductCard, AddButton, Buy (HeroUI Select وزن)، CartView (HeroUI TextArea)، CartLink (نشان سبد در هدر)، CartHydrate
   Header.tsx        هدر با چکه‌ی عسل
   DripEdge.tsx      لبه‌ی چکه‌ی SVG (fill="honey" یا یک رنگ؛ animated برای هدر)
-  BeeTrail.tsx      زنبور روی مسیر خط‌چین، وابسته به اسکرول (prop اختیاری path در مختصات ۱۰۰۰×۴۰۰۰)
-  Bee.tsx           زنبور SVG (بال‌ها می‌زنند)
+  Bee.tsx           زنبور SVG کارتونی (فقط در scenes.tsx؛ در صفحه‌ی اصلی و journey زنبور شناور نداریم)
   HoneyJar.tsx      شیشه‌ی عسل SVG (tone: amber | dark | light) — جایگزین موقت عکس
   Honeycomb.tsx     شانه‌ی عسل SVG — جایگزین موقت عکس
   Logo.tsx          لوگوی موقت (شش‌ضلعی + قطره + نام)
-  SmoothScroll.tsx  Lenis
+  SmoothScroll.tsx  Lenis (در /journey خاموش است چون با scroll-snap تداخل دارد)
   sections.tsx      Hero, Why, Products, Story, Testimonials, Footer
-  journey/Journey.tsx  ۶ ایستگاه (گل، کندو، برداشت، بسته‌بندی، ارسال، تحویل)، نوار پیشرفت، نقطه‌های ناوبری، مسیر زنبور
-  journey/scenes.tsx   صحنه‌های SVG متحرک هر ایستگاه (هر کدام یک کامپوننت؛ بعداً با عکس عوض می‌شوند)
+  journey/Journey.tsx  مقدمه، ۵ ایستگاه (flower, hive, comb, harvest, pack) روی استیج چسبان، خروجی. هر اسکرول = یک بخش (scroll-snap + wheel/کیبورد پله‌ای)، نوار پیشرفت، نقطه‌های ناوبری
+  journey/scenes.tsx   صحنه‌های SVG متحرک هر ایستگاه (فقط جایگزین موقت وقتی عکس واقعی نیست)
 lib/
+  products.ts       داده‌ی نمونه‌ی محصولات + priceFor(قیمت بر اساس وزن)
+  cart.ts           store زاستند (persist در localStorage با skipHydration؛ از useCartReady/useCartCount استفاده کن)
+  journey-assets.ts  عکس‌های موجود در public/journey را (سمت سرور) پیدا می‌کند
   brand.ts          نام برند، شعار، fa() برای ارقام فارسی
+public/journey/     عکس‌های ایستگاه‌ها: flower, hive, comb, harvest, pack (.jpg)
 docs/
+  journey-images.md       نام فایل‌ها، مشخصات و پرامپت عکس‌ها (بخوان قبل از افزودن عکس)
   journey-page-prompt.md   پرامپت اولیه‌ی صفحه‌ی «مسیر عسل» (ساخته شده)
 ```
 
@@ -56,8 +62,11 @@ docs/
 
 ## انیمیشن
 - ورود المان‌ها: variants `rise`/`group` در `sections.tsx` با `whileInView` و `once: true`.
-- اسکرول‌محور: `useScroll` + `useTransform` / `useMotionValueEvent` (نمونه: `BeeTrail`, پارالاکس شیشه در `Hero`).
+- اسکرول‌محور: `useScroll` + `useTransform` / `useMotionValueEvent` (نمونه: پارالاکس شیشه در `Hero`، استیج journey).
 - فقط `transform` و `opacity` را انیمیت کن. `prefers-reduced-motion` را رعایت کن.
+
+## عکس‌ها
+صفحه‌ی journey **عکس‌محور** است: هر فایل `public/journey/<id>.jpg` (id: flower, hive, comb, harvest, pack) خودکار جای SVG موقت را می‌گیرد (کارت ۵:۴، `priority`، کیفیت ۹۰). تصویر کارتونی/SVG جدید نساز. فعلاً comb و harvest عکس ندارند و SVG نشان می‌دهند. جزئیات: `docs/journey-images.md`.
 
 ## محتوا (موقت)
 قیمت‌ها، نظرات، تلفن، اینستاگرام و ادعاهای «چرا ما» نمونه‌اند. نام برند ممکن است عوض شود: همه‌جا از `brand` در `lib/brand.ts` بخوان و نام را هاردکد نکن. عکس‌ها بعداً جایگزین SVG ها می‌شوند؛ هر عکس یک کامپوننت تصویر مستقل باشد تا عوضش یک تغییر کوچک بماند.

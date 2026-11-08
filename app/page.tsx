@@ -1,5 +1,4 @@
 import Header from "@/components/Header";
-import BeeTrail from "@/components/BeeTrail";
 import { Hero, Why, Products, Story, Testimonials, Footer } from "@/components/sections";
 
 export default function Home() {
@@ -7,7 +6,6 @@ export default function Home() {
     <>
       <Header />
       <main className="relative">
-        <BeeTrail />
         <Hero />
         <Why />
         <Products />

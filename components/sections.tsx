@@ -1,11 +1,14 @@
 "use client";
 import { useRef } from "react";
+import Link from "next/link";
 import { motion, useScroll, useTransform, type Variants } from "framer-motion";
 import HoneyJar from "./HoneyJar";
 import DripEdge from "./DripEdge";
 import Honeycomb from "./Honeycomb";
 import Logo from "./Logo";
-import { brand, fa } from "@/lib/brand";
+import { brand } from "@/lib/brand";
+import { products } from "@/lib/products";
+import ProductCard from "./shop/ProductCard";
 
 const rise: Variants = {
   hidden: { opacity: 0, y: 32 },
@@ -37,9 +40,9 @@ export function Hero() {
             عسل خالص، برداشت‌شده در فصل گل و بسته‌بندی‌شده در شیشه. از کندو تا درِ خانه‌ی شما.
           </motion.p>
           <motion.div variants={rise} className="mt-10 flex flex-wrap gap-4">
-            <a href="#products" className="rounded-full bg-honey px-8 py-3.5 font-medium text-brown shadow-[0_12px_28px_-10px_rgba(201,127,10,.8),inset_0_1px_0_rgba(255,255,255,.5)] transition-transform hover:-translate-y-1">
+            <Link href="/products" className="rounded-full bg-honey px-8 py-3.5 font-medium text-brown shadow-[0_12px_28px_-10px_rgba(201,127,10,.8),inset_0_1px_0_rgba(255,255,255,.5)] transition-transform hover:-translate-y-1">
               مشاهده محصولات
-            </a>
+            </Link>
             <a href="#story" className="rounded-full border border-brown/20 px-8 py-3.5 font-medium transition-colors hover:bg-brown hover:text-cream">
               داستان ما
             </a>
@@ -100,11 +103,6 @@ export function Why() {
 }
 
 /* ───────────── محصولات ───────────── */
-const products = [
-  { name: "عسل چهل‌گیاه", note: "شیرین و معطر، مناسب هر روز", weight: 500, price: 520000, tone: "amber" as const },
-  { name: "عسل گون", note: "کرم‌رنگ و غلیظ، با طعم ملایم", weight: 500, price: 780000, tone: "light" as const },
-  { name: "عسل کوهستان", note: "تیره و پررنگ، با عطر جنگلی", weight: 500, price: 650000, tone: "dark" as const },
-];
 export function Products() {
   return (
     <section id="products" className="relative bg-honey pb-28 pt-24">
@@ -116,24 +114,7 @@ export function Products() {
         </motion.div>
         <motion.div variants={group} initial="hidden" whileInView="show" viewport={view} className="mt-16 grid gap-8 md:grid-cols-3">
           {products.map((p) => (
-            <motion.article key={p.name} variants={rise} whileHover={{ y: -8 }}
-              className="group rounded-[32px] bg-cream p-8 shadow-[0_24px_40px_-24px_rgba(122,63,12,.6)]">
-              <div className="relative flex h-60 items-end justify-center">
-                <div className="hex-clip absolute top-4 h-48 w-48 bg-honey-light/60 transition-transform duration-500 group-hover:rotate-12" />
-                <HoneyJar tone={p.tone} className="relative h-full w-auto transition-transform duration-500 group-hover:-translate-y-2 group-hover:rotate-[-3deg]" />
-              </div>
-              <h3 className="mt-6 text-xl font-bold">{p.name}</h3>
-              <p className="mt-1 text-sm text-brown-soft">{p.note}</p>
-              <div className="mt-6 flex items-center justify-between">
-                <div>
-                  <div className="text-xs text-brown-soft">{fa(p.weight)} گرم</div>
-                  <div className="font-bold">{fa(p.price)} <span className="text-xs font-normal">تومان</span></div>
-                </div>
-                <motion.button whileTap={{ scale: 0.92 }} className="rounded-full bg-brown px-5 py-2.5 text-sm font-medium text-cream shadow-[0_8px_18px_-8px_rgba(58,36,20,.7)]">
-                  افزودن
-                </motion.button>
-              </div>
-            </motion.article>
+            <motion.div key={p.slug} variants={rise}><ProductCard p={p} /></motion.div>
           ))}
         </motion.div>
       </div>

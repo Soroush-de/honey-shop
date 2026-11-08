@@ -1,0 +1,17 @@
+"use client";
+import { useState } from "react";
+import { motion } from "framer-motion";
+import { useCart } from "@/lib/cart";
+
+export default function AddButton({ slug, weight, qty = 1, className = "", label = "افزودن" }: {
+  slug: string; weight: number; qty?: number; className?: string; label?: string;
+}) {
+  const add = useCart((s) => s.add);
+  const [done, setDone] = useState(false);
+  return (
+    <motion.button type="button" whileTap={{ scale: 0.92 }} className={className}
+      onClick={() => { add(slug, weight, qty); setDone(true); setTimeout(() => setDone(false), 1400); }}>
+      {done ? "اضافه شد ✓" : label}
+    </motion.button>
+  );
+}
