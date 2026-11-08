@@ -27,14 +27,14 @@ export default function Buy({ p }: { p: Product }) {
           </ListBox>
         </Select.Popover>
       </Select>
-      <div className="flex flex-wrap items-center gap-4">
+      <div className="fixed inset-x-0 bottom-0 z-40 flex items-center justify-between gap-3 bg-cream/95 px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom))] shadow-[0_-12px_30px_-12px_rgba(122,63,12,.35)] backdrop-blur md:static md:z-auto md:justify-start md:gap-4 md:bg-transparent md:p-0 md:shadow-none md:backdrop-blur-none">
         <div className="flex items-center gap-1 rounded-full bg-cream-2 p-1">
-          <button type="button" aria-label="کمتر" onClick={() => setQty((q) => Math.max(1, q - 1))} className="h-10 w-10 rounded-full text-xl transition-colors hover:bg-honey-light/60">−</button>
+          <button type="button" aria-label="کمتر" onClick={() => setQty((q) => Math.max(1, q - 1))} className="h-11 w-11 rounded-full text-xl transition-colors hover:bg-honey-light/60 active:bg-honey-light">−</button>
           <span className="w-8 text-center font-bold">{fa(qty)}</span>
-          <button type="button" aria-label="بیشتر" onClick={() => setQty((q) => Math.min(20, q + 1))} className="h-10 w-10 rounded-full text-xl transition-colors hover:bg-honey-light/60">+</button>
+          <button type="button" aria-label="بیشتر" onClick={() => setQty((q) => Math.min(20, q + 1))} className="h-11 w-11 rounded-full text-xl transition-colors hover:bg-honey-light/60 active:bg-honey-light">+</button>
         </div>
         <AddButton slug={p.slug} weight={weight} qty={qty} label="افزودن به سبد"
-          className="rounded-full bg-honey px-8 py-3.5 font-medium text-brown shadow-[0_12px_28px_-10px_rgba(201,127,10,.8),inset_0_1px_0_rgba(255,255,255,.5)]" />
+          className="flex-1 rounded-full bg-honey px-8 py-3.5 font-medium md:flex-none text-brown shadow-[0_12px_28px_-10px_rgba(201,127,10,.8),inset_0_1px_0_rgba(255,255,255,.5)]" />
       </div>
     </div>
   );

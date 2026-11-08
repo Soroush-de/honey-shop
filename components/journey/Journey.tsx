@@ -5,6 +5,7 @@ import Link from "next/link";
 import { motion, useMotionValueEvent, useScroll, useSpring, type Variants } from "framer-motion";
 import DripEdge from "../DripEdge";
 import Logo from "../Logo";
+import Bee from "../Bee";
 import { fa } from "@/lib/brand";
 import { FlowerScene, HiveScene, HarvestScene, PackScene } from "./scenes";
 
@@ -33,7 +34,7 @@ function Layer({ k, active, photo }: { k: number; active: number; photo?: string
   return (
     <motion.div className={`absolute inset-0 ${k % 2 ? "bg-cream-2" : "bg-cream"}`} style={{ zIndex: k }} aria-hidden={!current} initial={false}
       animate={{ clipPath: k <= active ? `circle(150% at ${cx} 50%)` : `circle(0% at ${cx} 50%)` }} transition={{ duration: 0.95, ease }}>
-      <div className="bg-hex absolute inset-0 opacity-60 [mask-image:radial-gradient(circle_at_50%_55%,black,transparent_72%)]" aria-hidden />
+      <div className="bg-hex pointer-events-none absolute inset-0 opacity-60 [mask-image:radial-gradient(circle_at_50%_55%,black,transparent_72%)]" aria-hidden />
       <div className="pointer-events-none absolute top-1/2 h-[70vmin] w-[70vmin] -translate-y-1/2 rounded-full bg-honey-light/50 blur-3xl" style={{ [k % 2 === 0 ? "left" : "right"]: "6%" }} aria-hidden />
       <motion.div variants={stagger} initial={false} animate={current ? "in" : "out"}
         className="relative mx-auto grid h-full max-w-6xl content-center items-center gap-8 px-6 pt-16 md:grid-cols-2 md:gap-16">
@@ -58,6 +59,34 @@ function Layer({ k, active, photo }: { k: number; active: number; photo?: string
             </div>
           )}
         </motion.div>
+      </motion.div>
+    </motion.div>
+  );
+}
+
+// زنبور بزرگ که با هر مرحله به سمت صحنه‌ی بعدی پرواز می‌کند (درصد از استیج؛ [چپ، بالا]).
+const flight = {
+  desktop: [[38, 24], [60, 30], [40, 22], [62, 28], [38, 26]],
+  mobile: [[72, 56], [20, 58], [74, 56], [22, 58], [72, 56]],
+};
+function FlyingBee({ active }: { active: number }) {
+  const [mobile, setMobile] = useState(false);
+  const [seen, setSeen] = useState({ a: 0, dir: 1 });
+  if (seen.a !== active) setSeen({ a: active, dir: active > seen.a ? 1 : -1 });
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 767px)");
+    const f = () => setMobile(mq.matches);
+    f(); mq.addEventListener("change", f);
+    return () => mq.removeEventListener("change", f);
+  }, []);
+  const [x, y] = (mobile ? flight.mobile : flight.desktop)[active];
+  return (
+    <motion.div aria-hidden className="pointer-events-none absolute z-30" initial={false}
+      animate={{ left: `${x}%`, top: `${y}%` }} transition={{ type: "spring", stiffness: 28, damping: 14, mass: 1.4 }}>
+      <motion.div animate={{ y: [0, -14, 0, 10, 0], rotate: [-4, 3, -3, 4, -4] }} transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut" }}
+        style={{ scaleX: seen.dir }} className="-translate-x-1/2 -translate-y-1/2 drop-shadow-[0_18px_14px_rgba(122,63,12,.25)]">
+        <div className="md:hidden"><Bee size={72} /></div>
+        <div className="hidden md:block"><Bee size={130} /></div>
       </motion.div>
     </motion.div>
   );
@@ -138,7 +167,7 @@ export default function Journey({ photos = {} }: { photos?: Record<string, strin
       <motion.div aria-hidden className="fixed inset-x-0 top-0 z-[60] h-1 origin-right bg-honey-deep" style={{ scaleX: bar }} />
       <div className="fixed inset-x-0 top-0 z-50 mx-auto flex h-14 max-w-6xl items-center justify-between px-6 md:h-[68px]">
         <Link href="/" aria-label="صفحه اصلی"><Logo /></Link>
-        <Link href="/products" className="rounded-full bg-brown px-5 py-2 text-sm font-medium text-cream shadow-[0_6px_16px_-6px_rgba(58,36,20,.6)]">خرید عسل</Link>
+        <Link href="/products" className="flex min-h-11 items-center rounded-full bg-brown px-5 text-sm font-medium text-cream shadow-[0_6px_16px_-6px_rgba(58,36,20,.6)]">خرید عسل</Link>
       </div>
 
       <nav aria-label="مراحل" className={`fixed left-4 top-1/2 z-50 hidden -translate-y-1/2 flex-col gap-3 transition-opacity md:flex ${inStage ? "opacity-100" : "pointer-events-none opacity-0"}`}>
@@ -157,7 +186,7 @@ export default function Journey({ photos = {} }: { photos?: Record<string, strin
         {/* مقدمه */}
         <section className="snap-sec relative flex h-svh items-center justify-center overflow-hidden text-center">
           <div className="absolute inset-x-0 top-0"><DripEdge fill="honey" animated /></div>
-          <div className="bg-hex absolute inset-0 [mask-image:radial-gradient(circle_at_50%_55%,black,transparent_70%)]" aria-hidden />
+          <div className="bg-hex pointer-events-none absolute inset-0 [mask-image:radial-gradient(circle_at_50%_55%,black,transparent_70%)]" aria-hidden />
           <motion.div initial="out" animate="in" variants={stagger} className="relative px-6 pt-10">
             <motion.h1 variants={item} className="font-display text-7xl font-bold md:text-9xl">مسیر <span className="text-honey-deep">عسل</span></motion.h1>
             <motion.p variants={item} className="mx-auto mt-6 max-w-md text-lg leading-8 text-brown-soft">از شهدِ گل تا شیشه‌ای روی میز شما. با هر اسکرول یک مرحله جلوتر بروید.</motion.p>
@@ -173,12 +202,13 @@ export default function Journey({ photos = {} }: { photos?: Record<string, strin
         <div ref={storyRef} className="relative">
           <div ref={stageRef} className="sticky top-0 -mb-[100svh] h-svh overflow-hidden">
             {stations.map((s, k) => <Layer key={s.id} k={k} active={active} photo={photos[s.id]} />)}
+            <FlyingBee active={active} />
           </div>
           {stations.map((s) => <div key={s.id} className="snap-sec h-svh" aria-hidden />)}
         </div>
 
         {/* پایان */}
-        <section className="snap-sec flex h-svh items-center justify-center bg-cream-2 px-6 text-center">
+        <section className="snap-sec relative z-10 flex h-svh items-center justify-center bg-cream-2 px-6 text-center">
           <motion.div initial="out" whileInView="in" viewport={{ amount: 0.5 }} variants={stagger}>
             <motion.h2 variants={item} className="font-display text-5xl font-bold md:text-7xl">آماده‌ی چشیدن؟</motion.h2>
             <motion.p variants={item} className="mt-4 text-brown-soft">حالا که مسیرش را دیدید، یک شیشه انتخاب کنید.</motion.p>

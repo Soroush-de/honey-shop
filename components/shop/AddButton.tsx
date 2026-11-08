@@ -9,7 +9,7 @@ export default function AddButton({ slug, weight, qty = 1, className = "", label
   const add = useCart((s) => s.add);
   const [done, setDone] = useState(false);
   return (
-    <motion.button type="button" whileTap={{ scale: 0.92 }} className={className}
+    <motion.button type="button" whileTap={{ scale: 0.92 }} className={`min-h-11 ${className}`}
       onClick={() => { add(slug, weight, qty); setDone(true); setTimeout(() => setDone(false), 1400); }}>
       {done ? "اضافه شد ✓" : label}
     </motion.button>

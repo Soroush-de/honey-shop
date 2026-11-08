@@ -25,7 +25,7 @@ export function Hero() {
   const jarRot = useTransform(scrollYProgress, [0, 1], [-4, 6]);
   return (
     <section ref={ref} className="relative overflow-hidden pb-24 pt-40 md:pt-48">
-      <div className="bg-hex absolute inset-0 [mask-image:linear-gradient(to_bottom,black_55%,transparent)]" aria-hidden />
+      <div className="bg-hex pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_bottom,black_55%,transparent)]" aria-hidden />
       <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 md:grid-cols-2">
         <motion.div variants={group} initial="hidden" animate="show">
           <motion.span variants={rise} className="inline-flex items-center gap-2 rounded-full bg-honey/15 px-4 py-1.5 text-sm font-medium text-honey-deep">
@@ -43,9 +43,9 @@ export function Hero() {
             <Link href="/products" className="rounded-full bg-honey px-8 py-3.5 font-medium text-brown shadow-[0_12px_28px_-10px_rgba(201,127,10,.8),inset_0_1px_0_rgba(255,255,255,.5)] transition-transform hover:-translate-y-1">
               مشاهده محصولات
             </Link>
-            <a href="#story" className="rounded-full border border-brown/20 px-8 py-3.5 font-medium transition-colors hover:bg-brown hover:text-cream">
-              داستان ما
-            </a>
+            <Link href="/journey" className="rounded-full border border-brown/20 px-8 py-3.5 font-medium transition-colors hover:bg-brown hover:text-cream">
+              روند تهیه عسل
+            </Link>
           </motion.div>
         </motion.div>
 
@@ -139,9 +139,11 @@ export function Story() {
           <motion.p variants={rise} className="mt-6 text-lg leading-9 text-brown-soft">
             هر شیشه عسل، حاصل ماه‌ها کار زنبورها و صبر زنبوردار است. اینجا می‌توانید ببینید این مسیر چطور طی می‌شود: از شهدِ گل، تا کندو، برداشت، بسته‌بندی و ارسال.
           </motion.p>
-          <motion.a variants={rise} href="/journey" className="mt-10 inline-flex items-center gap-3 rounded-full bg-brown px-8 py-3.5 font-medium text-cream shadow-[0_12px_24px_-10px_rgba(58,36,20,.7)] transition-transform hover:-translate-y-1">
-            مسیر عسل <span aria-hidden>←</span>
-          </motion.a>
+          <motion.div variants={rise} className="mt-10">
+            <Link href="/journey" className="relative z-10 inline-flex items-center gap-3 rounded-full bg-brown px-8 py-3.5 font-medium text-cream shadow-[0_12px_24px_-10px_rgba(58,36,20,.7)] transition-transform hover:-translate-y-1">
+              مسیر عسل <span aria-hidden>←</span>
+            </Link>
+          </motion.div>
         </motion.div>
       </div>
     </section>

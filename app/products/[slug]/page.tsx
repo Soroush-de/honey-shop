@@ -19,7 +19,7 @@ export default function ProductPage({ params }: { params: Promise<{ slug: string
   return (
     <>
       <Header />
-      <main className="bg-hex relative min-h-svh pb-28 pt-36 md:pt-44">
+      <main className="bg-hex relative min-h-svh pb-40 pt-32 md:pb-28 md:pt-60">
         <div className="mx-auto max-w-6xl px-6">
           <Suspense fallback={<div className="h-96" />}><Detail params={params} /></Suspense>
         </div>
@@ -36,8 +36,8 @@ async function Detail({ params }: { params: Promise<{ slug: string }> }) {
     <>
           <Link href="/products" className="text-sm text-brown-soft transition-opacity hover:opacity-60">→ همه‌ی محصولات</Link>
           <div className="mt-8 grid items-center gap-12 md:grid-cols-2">
-            <div className="relative mx-auto flex h-80 w-full max-w-sm items-end justify-center md:h-[28rem]">
-              <div className="hex-clip absolute top-4 h-72 w-72 bg-honey-light/60 md:h-96 md:w-96" />
+            <div className="relative mx-auto flex h-60 w-full max-w-sm items-end justify-center md:h-[28rem]">
+              <div className="hex-clip absolute top-4 h-52 w-52 bg-honey-light/60 md:h-96 md:w-96" />
               <HoneyJar tone={p.tone} className="relative h-full w-auto drop-shadow-[0_24px_30px_rgba(201,127,10,.3)]" />
             </div>
             <div>

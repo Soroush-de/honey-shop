@@ -39,12 +39,11 @@ components/
   Logo.tsx          لوگوی موقت (شش‌ضلعی + قطره + نام)
   SmoothScroll.tsx  Lenis (در /journey خاموش است چون با scroll-snap تداخل دارد)
   sections.tsx      Hero, Why, Products, Story, Testimonials, Footer
-  journey/Journey.tsx  مقدمه، ۵ ایستگاه (flower, hive, comb, harvest, pack) روی استیج چسبان، خروجی. هر اسکرول = یک بخش (scroll-snap + wheel/کیبورد پله‌ای)، نوار پیشرفت، نقطه‌های ناوبری
+  journey/Journey.tsx  (همه‌ی صحنه‌ها کارتونی/SVG؛ یک زنبور بزرگ FlyingBee با هر مرحله جابه‌جا می‌شود؛ عکس‌ها فعلاً استفاده نمی‌شوند) مقدمه، ۵ ایستگاه (flower, hive, comb, harvest, pack) روی استیج چسبان، خروجی. هر اسکرول = یک بخش (scroll-snap + wheel/کیبورد پله‌ای)، نوار پیشرفت، نقطه‌های ناوبری
   journey/scenes.tsx   صحنه‌های SVG متحرک هر ایستگاه (فقط جایگزین موقت وقتی عکس واقعی نیست)
 lib/
   products.ts       داده‌ی نمونه‌ی محصولات + priceFor(قیمت بر اساس وزن)
   cart.ts           store زاستند (persist در localStorage با skipHydration؛ از useCartReady/useCartCount استفاده کن)
-  journey-assets.ts  عکس‌های موجود در public/journey را (سمت سرور) پیدا می‌کند
   brand.ts          نام برند، شعار، fa() برای ارقام فارسی
 public/journey/     عکس‌های ایستگاه‌ها: flower, hive, comb, harvest, pack (.jpg)
 docs/
@@ -66,7 +65,7 @@ docs/
 - فقط `transform` و `opacity` را انیمیت کن. `prefers-reduced-motion` را رعایت کن.
 
 ## عکس‌ها
-صفحه‌ی journey **عکس‌محور** است: هر فایل `public/journey/<id>.jpg` (id: flower, hive, comb, harvest, pack) خودکار جای SVG موقت را می‌گیرد (کارت ۵:۴، `priority`، کیفیت ۹۰). تصویر کارتونی/SVG جدید نساز. فعلاً comb و harvest عکس ندارند و SVG نشان می‌دهند. جزئیات: `docs/journey-images.md`.
+صفحه‌ی journey فعلاً **کاملاً کارتونی/SVG** است (به خواست کاربر) و عکس‌ها به آن وصل نیستند؛ `lib/journey-assets.ts` حذف شد. عکس‌های `public/journey/*.jpg` نگه داشته شده‌اند؛ اگر لازم شد با prop `photos` در `Journey` و خواندن فایل‌ها در `app/journey/page.tsx` برمی‌گردند (Layer از قبل `photo` را پشتیبانی می‌کند). جزئیات: `docs/journey-images.md`.
 
 ## محتوا (موقت)
 قیمت‌ها، نظرات، تلفن، اینستاگرام و ادعاهای «چرا ما» نمونه‌اند. نام برند ممکن است عوض شود: همه‌جا از `brand` در `lib/brand.ts` بخوان و نام را هاردکد نکن. عکس‌ها بعداً جایگزین SVG ها می‌شوند؛ هر عکس یک کامپوننت تصویر مستقل باشد تا عوضش یک تغییر کوچک بماند.
@@ -75,3 +74,7 @@ docs/
 1. `npm run build` و `npm run lint` سبز.
 2. اسکرین‌شات دسکتاپ (۱۴۴۰) و موبایل (۳۹۰) و نگاه کردن به آن.
 3. اسکرول افقی نداشته باشد؛ متن فارسی RTL و بدون بریدگی.
+
+
+## موبایل
+قواعد: هدف‌های لمسی حداقل ۴۴px (min-h-11)، CTA اصلی در پایین صفحه (نوار fixed در `Buy` و `CartView` فقط زیر md)، safe-area با `env(safe-area-inset-bottom)`، `viewportFit: cover` در layout، منوی موبایل `components/MobileMenu.tsx` (هدر). لایه‌های تزئینی absolute باید `pointer-events-none` داشته باشند. فونت فیلدها ≥۱۶px.
