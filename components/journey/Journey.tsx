@@ -105,13 +105,14 @@ export default function Journey({ photos = {} }: { photos?: Record<string, strin
   useEffect(() => {
     const root = document.documentElement;
     root.classList.add("journey-snap");
-    let lockedAt = 0, lastWheel = 0, locked = false;
+    let lockedAt = 0, lastWheel = 0, locked = false, alive = true;
     const targets = () => {
       const t = Array.from(document.querySelectorAll<HTMLElement>(".snap-sec")).map((e) => Math.round(e.getBoundingClientRect().top + window.scrollY));
       t.push(root.scrollHeight - window.innerHeight);
       return t.sort((a, b) => a - b).filter((v, i, a) => i === 0 || v - a[i - 1] > 2);
     };
     const release = () => {
+      if (!alive) return;
       if (performance.now() - lockedAt > 800 && performance.now() - lastWheel > 140) locked = false;
       else setTimeout(release, 100);
     };
@@ -139,6 +140,7 @@ export default function Journey({ photos = {} }: { photos?: Record<string, strin
     window.addEventListener("wheel", onWheel, { passive: false });
     window.addEventListener("keydown", onKey);
     return () => {
+      alive = false;
       root.classList.remove("journey-snap");
       window.removeEventListener("wheel", onWheel);
       window.removeEventListener("keydown", onKey);

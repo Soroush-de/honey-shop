@@ -4,8 +4,10 @@ import { Footer } from "@/components/sections";
 import { brand } from "@/lib/brand";
 
 export const metadata: Metadata = {
-  title: `مسیر عسل | ${brand.name}`,
+  title: "مسیر عسل",
   description: "از شهدِ گل تا شیشه‌ای روی میز شما؛ سفر عسل را قدم‌به‌قدم ببینید.",
+  alternates: { canonical: "/journey" },
+  openGraph: { url: "/journey" },
 };
 
 export default function JourneyPage() {

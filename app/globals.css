@@ -1,6 +1,10 @@
 @import "tailwindcss";
 @import "@heroui/styles";
 
+/* font-display: swap — جلوگیری از FOIT (نمایش‌نشدن متن تا لود فونت) */
+@font-face { font-family: "Vazirmatn Variable"; font-display: swap; src: local("Vazirmatn Variable"); }
+@font-face { font-family: "Markazi Text"; font-display: swap; src: local("Markazi Text"); }
+
 @theme inline {
   --color-cream: #fbf4e4;
   --color-cream-2: #f5e8c8;
@@ -22,6 +26,20 @@ body {
   color: var(--color-brown);
   font-family: var(--font-sans);
   overflow-x: hidden;
+  /* rendering بهتر روی macOS و ویندوز */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* display font — کمی تنگ‌تر از حالت پیش‌فرض، letter-spacing ظریف */
+.font-display {
+  letter-spacing: -0.01em;
+}
+
+/* انتخاب متن با رنگ honey */
+::selection {
+  background: #f7d57e;
+  color: #3a2414;
 }
 
 /* الگوی شش‌ضلعی ظریف برای پس‌زمینه */

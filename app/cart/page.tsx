@@ -3,7 +3,10 @@ import Header from "@/components/Header";
 import { Footer } from "@/components/sections";
 import CartView from "@/components/shop/CartView";
 
-export const metadata: Metadata = { title: "سبد خرید | الهه" };
+export const metadata: Metadata = {
+  title: "سبد خرید",
+  robots: { index: false, follow: false },
+};
 
 export default function CartPage() {
   return (

@@ -1,7 +1,5 @@
 "use client";
-import { useState } from "react";
 import Link from "next/link";
-import { TextArea } from "@heroui/react";
 import { useCart } from "@/lib/cart";
 import { useCartReady } from "./CartHydrate";
 import { bySlug, priceFor } from "@/lib/products";
@@ -11,20 +9,23 @@ import { fa } from "@/lib/brand";
 export default function CartView() {
   const ready = useCartReady();
   const { lines, setQty, remove } = useCart();
-  const [note, setNote] = useState("");
   const rows = lines.flatMap((l) => {
     const p = bySlug(l.slug);
     return p ? [{ ...l, p, sum: priceFor(p, l.weight) * l.qty }] : [];
   });
   const total = rows.reduce((n, r) => n + r.sum, 0);
 
-  if (!ready) return <div className="h-64" />;
+  if (!ready) return <CartSkeleton />;
   if (!rows.length)
     return (
-      <div className="rounded-[32px] bg-cream p-12 text-center shadow-[0_24px_40px_-24px_rgba(122,63,12,.5)]">
-        <p className="text-lg font-bold">سبد خرید شما خالی است</p>
-        <p className="mt-2 text-brown-soft">یک شیشه عسل برای شروع انتخاب کنید.</p>
-        <Link href="/products" className="mt-8 inline-block rounded-full bg-brown px-8 py-3.5 font-medium text-cream">دیدن محصولات</Link>
+      <div className="flex flex-col items-center rounded-[32px] bg-cream px-8 py-16 text-center shadow-[0_24px_40px_-24px_rgba(122,63,12,.5)]">
+        <HoneyJar tone="light" className="h-32 w-auto opacity-40" />
+        <p className="mt-6 text-xl font-bold text-brown">سبد خرید خالیه!</p>
+        <p className="mt-2 text-brown-soft">یک شیشه عسل طبیعی انتخاب کن.</p>
+        <Link href="/products"
+          className="mt-8 inline-flex min-h-12 items-center rounded-full bg-honey px-8 font-medium text-brown shadow-[0_12px_28px_-10px_rgba(201,127,10,.7)] transition-shadow hover:shadow-[0_14px_32px_-10px_rgba(201,127,10,.85)]">
+          دیدن محصولات
+        </Link>
       </div>
     );
 
@@ -51,18 +52,46 @@ export default function CartView() {
         ))}
       </ul>
       <aside className="h-fit rounded-[28px] bg-cream p-6 shadow-[0_24px_40px_-24px_rgba(122,63,12,.6)]">
-        <div className="hidden items-center justify-between md:flex"><span className="text-brown-soft">جمع کل</span>
-          <span className="text-xl font-bold">{fa(total)} <span className="text-xs font-normal">تومان</span></span></div>
-        <div className="md:mt-6">
-          <TextArea aria-label="توضیحات سفارش" placeholder="توضیحات سفارش (اختیاری)" fullWidth rows={3} className="min-h-24 max-h-60 resize-none [field-sizing:content]" value={note} onChange={(e) => setNote(e.target.value)} />
+        <div className="flex items-center justify-between">
+          <span className="text-brown-soft">جمع کل</span>
+          <span className="text-xl font-bold">{fa(total)} <span className="text-xs font-normal">تومان</span></span>
         </div>
-        <button type="button" disabled className="mt-6 hidden w-full cursor-not-allowed rounded-full bg-brown/40 py-3.5 font-medium text-cream md:block">ادامه و پرداخت (به‌زودی)</button>
-        <p className="mt-3 text-center text-xs text-brown-soft">پرداخت آنلاین در مرحله‌ی بعد فعال می‌شود.</p>
+        <Link href="/checkout"
+          className="mt-6 flex min-h-12 w-full items-center justify-center rounded-full bg-honey font-medium text-brown shadow-[0_12px_28px_-10px_rgba(201,127,10,.7)] transition-shadow hover:shadow-[0_14px_32px_-10px_rgba(201,127,10,.85)]">
+          ادامه و تکمیل سفارش ←
+        </Link>
+        <p className="mt-3 text-center text-xs text-brown-soft">پرداخت در هماهنگی پس از ثبت انجام می‌شود.</p>
       </aside>
       <div className="fixed inset-x-0 bottom-0 z-40 flex items-center gap-4 bg-cream/95 px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom))] shadow-[0_-12px_30px_-12px_rgba(122,63,12,.35)] backdrop-blur md:hidden">
         <div className="shrink-0"><div className="text-xs text-brown-soft">جمع کل</div><div className="font-bold">{fa(total)} <span className="text-xs font-normal">تومان</span></div></div>
-        <button type="button" disabled className="min-h-12 flex-1 rounded-full bg-brown/40 font-medium text-cream">ادامه و پرداخت (به‌زودی)</button>
+        <Link href="/checkout"
+          className="flex min-h-12 flex-1 items-center justify-center rounded-full bg-honey font-medium text-brown shadow-[0_12px_28px_-10px_rgba(201,127,10,.7)]">
+          تکمیل سفارش ←
+        </Link>
       </div>
+    </div>
+  );
+}
+
+function CartSkeleton() {
+  return (
+    <div className="grid animate-pulse gap-8 md:grid-cols-[1fr_22rem]">
+      <div className="space-y-4">
+        {[1, 2].map((i) => (
+          <div key={i} className="flex items-center gap-4 rounded-[28px] bg-cream p-5">
+            <div className="h-24 w-20 shrink-0 rounded-2xl bg-brown/8" />
+            <div className="flex-1 space-y-2">
+              <div className="h-5 w-32 rounded-xl bg-brown/10" />
+              <div className="h-4 w-16 rounded-xl bg-brown/8" />
+              <div className="h-11 w-28 rounded-full bg-brown/8" />
+            </div>
+            <div className="space-y-1 text-end">
+              <div className="h-5 w-20 rounded-xl bg-brown/10" />
+            </div>
+          </div>
+        ))}
+      </div>
+      <div className="h-40 rounded-[28px] bg-cream" />
     </div>
   );
 }
