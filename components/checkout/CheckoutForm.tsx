@@ -67,10 +67,15 @@ export default function CheckoutForm() {
   });
   const total = rows.reduce((n, r) => n + r.sum, 0);
 
-  // اگه سبد خالی بود برگرده
+  // اگه سبد خالی بود برگرده — فقط بعد از hydrate کامل
   useEffect(() => {
-    if (ready && rows.length === 0) router.replace("/cart");
-  }, [ready, rows.length, router]);
+    if (!ready) return;
+    // کمی صبر کن شاید هنوز داره می‌نویسه
+    const t = setTimeout(() => {
+      if (rows.length === 0) router.replace("/cart");
+    }, 300);
+    return () => clearTimeout(t);
+  }, [ready]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const set = (field: Field) => (v: string) => {
     setInfo((p) => ({ ...p, [field]: v }));
@@ -97,8 +102,8 @@ export default function CheckoutForm() {
 
   return (
     <div className="grid gap-10 md:grid-cols-[1fr_20rem]">
-      {/* فرم */}
-      <div className="space-y-8">
+      {/* فرم — روی موبایل بعد از خلاصه (order-2 → order-1 روی md) */}
+      <div className="order-2 space-y-8 md:order-1">
         <section aria-label="مشخصات گیرنده">
           <h2 className="mb-4 text-lg font-bold text-brown">مشخصات گیرنده</h2>
           <div className="grid gap-4 sm:grid-cols-2">
@@ -149,8 +154,8 @@ export default function CheckoutForm() {
         </div>
       </div>
 
-      {/* خلاصه سبد */}
-      <aside className="h-fit rounded-[28px] bg-cream p-6 shadow-[0_24px_40px_-24px_rgba(122,63,12,.5)]">
+      {/* خلاصه سبد — روی موبایل اول نشون بده */}
+      <aside className="order-1 h-fit rounded-[28px] bg-cream p-6 shadow-[0_24px_40px_-24px_rgba(122,63,12,.5)] md:order-2 md:sticky md:top-28">
         <h2 className="mb-4 font-bold text-brown">خلاصه سفارش</h2>
         <ul className="divide-y divide-brown/8 text-sm">
           {rows.map((r) => (

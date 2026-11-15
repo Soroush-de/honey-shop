@@ -308,11 +308,14 @@ export function Testimonials() {
 /* ───────────── فوتر ───────────── */
 export function Footer() {
   return (
-    <footer className="relative bg-brown pb-10 pt-6 text-cream">
-      <div className="absolute inset-x-0 top-0 -translate-y-px">
-        <DripEdge fill="#f5e8c8" />
+    <footer className="relative bg-brown pb-10 text-cream">
+      {/* موج بالای فوتر — cream روی bg سابق، بعد brown */}
+      <div className="pointer-events-none" aria-hidden>
+        <svg viewBox="0 0 1440 64" className="block w-full" preserveAspectRatio="none" style={{ display: "block", marginBottom: "-1px" }}>
+          <path d="M0,64 C360,0 1080,0 1440,64 L1440,0 L0,0 Z" fill="#fbf4e4" />
+        </svg>
       </div>
-      <div className="mx-auto max-w-6xl px-6 pt-28">
+      <div className="mx-auto max-w-6xl px-6 pt-8">
         <div className="grid gap-10 md:grid-cols-[2fr_1fr_1fr]">
 
           {/* brand */}

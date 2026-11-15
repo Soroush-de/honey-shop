@@ -32,9 +32,9 @@ export default function ProductCard({ p }: { p: Product }) {
       {/* تصویر */}
       <Link
         href={`/products/${p.slug}`}
-        className="relative flex h-44 items-end justify-center overflow-hidden rounded-[24px_24px_0_0] bg-honey-light/20 px-4 pt-4 sm:h-52"
+        className="relative flex h-36 cursor-pointer items-end justify-center overflow-hidden rounded-[24px_24px_0_0] bg-honey-light/20 px-4 pt-3 sm:h-40"
       >
-        <div className="hex-clip absolute inset-0 m-auto h-36 w-36 bg-honey-light/40 opacity-80" />
+        <div className="hex-clip absolute inset-0 m-auto h-28 w-28 bg-honey-light/40 opacity-80" />
         <HoneyJar
           tone={p.tone}
           className="relative z-10 h-full w-auto transition-transform duration-500 group-hover:-translate-y-1.5"

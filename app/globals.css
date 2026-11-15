@@ -34,6 +34,14 @@ body {
 }
 
 /* انتخاب متن با رنگ honey */
+/* cursor pointer روی همه کلیک‌پذیرها */
+button, [role="button"], a, label[for], select {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: not-allowed;
+}
+
 ::selection {
   background: #f7d57e;
   color: #3a2414;

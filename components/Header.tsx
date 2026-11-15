@@ -14,7 +14,7 @@ const links = [
 
 export default function Header() {
   return (
-    <header className="pointer-events-none absolute inset-x-0 top-0 z-30">
+    <header className="pointer-events-none fixed inset-x-0 top-0 z-30">
       <DripEdge fill="honey" animated />
       <div className="pointer-events-auto absolute inset-x-0 top-0 mx-auto flex h-16 max-w-6xl items-center justify-between px-6 md:h-[72px]">
         <Link href="/" aria-label="الهه"><Logo /></Link>

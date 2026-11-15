@@ -17,7 +17,7 @@ export default function CardCounter({ slug, weight }: { slug: string; weight: nu
   // قبل از hydrate، دکمه ثابت نشان می‌دهیم تا CLS نداشته باشیم
   if (!ready) {
     return (
-      <button type="button" disabled className="rounded-full bg-brown px-5 py-2.5 text-sm font-medium text-cream opacity-70 shadow-[0_8px_18px_-8px_rgba(58,36,20,.7)]">
+      <button type="button" disabled className="rounded-full bg-brown px-4 py-1.5 text-xs font-medium text-cream opacity-70 shadow-[0_6px_14px_-6px_rgba(58,36,20,.7)]">
         افزودن
       </button>
     );
@@ -29,7 +29,7 @@ export default function CardCounter({ slug, weight }: { slug: string; weight: nu
         type="button"
         whileTap={{ scale: 0.92 }}
         onClick={() => { add(slug, weight, 1); toast("به سبد اضافه شد"); }}
-        className="rounded-full bg-brown px-5 py-2.5 text-sm font-medium text-cream shadow-[0_8px_18px_-8px_rgba(58,36,20,.7)] transition-shadow hover:shadow-[0_10px_22px_-8px_rgba(58,36,20,.85)]"
+        className="rounded-full bg-brown px-4 py-1.5 text-xs font-medium text-cream shadow-[0_6px_14px_-6px_rgba(58,36,20,.7)] transition-shadow hover:shadow-[0_8px_18px_-8px_rgba(58,36,20,.85)]"
       >
         افزودن
       </motion.button>
@@ -40,13 +40,13 @@ export default function CardCounter({ slug, weight }: { slug: string; weight: nu
     <motion.div
       initial={{ opacity: 0, scale: 0.85 }}
       animate={{ opacity: 1, scale: 1 }}
-      className="flex items-center gap-0.5 rounded-full bg-brown p-1 shadow-[0_8px_18px_-8px_rgba(58,36,20,.7)]"
+      className="flex items-center gap-0.5 rounded-full bg-brown p-0.5 shadow-[0_6px_14px_-6px_rgba(58,36,20,.7)]"
     >
       <button
         type="button"
         aria-label="کمتر"
         onClick={() => setQty(slug, weight, qty - 1)}
-        className="grid h-9 w-9 place-items-center rounded-full text-cream transition-colors hover:bg-white/15 active:bg-white/25"
+        className="grid h-7 w-7 place-items-center rounded-full text-cream transition-colors hover:bg-white/15 active:bg-white/25"
       >
         {qty === 1 ? (
           // وقتی ۱ تاست، آیکون سطل زباله نشون بده
@@ -65,7 +65,7 @@ export default function CardCounter({ slug, weight }: { slug: string; weight: nu
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 6 }}
           transition={{ duration: 0.15 }}
-          className="min-w-[1.75rem] text-center text-sm font-bold text-cream"
+          className="min-w-[1.25rem] text-center text-xs font-bold text-cream"
         >
           {fa(qty)}
         </motion.span>
@@ -75,9 +75,9 @@ export default function CardCounter({ slug, weight }: { slug: string; weight: nu
         type="button"
         aria-label="بیشتر"
         onClick={() => add(slug, weight, 1)}
-        className="grid h-9 w-9 place-items-center rounded-full text-cream transition-colors hover:bg-white/15 active:bg-white/25"
+        className="grid h-7 w-7 place-items-center rounded-full text-cream transition-colors hover:bg-white/15 active:bg-white/25"
       >
-        <span className="text-base leading-none">+</span>
+        <span className="text-sm leading-none">+</span>
       </button>
     </motion.div>
   );
