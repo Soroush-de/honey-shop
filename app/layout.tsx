@@ -1,8 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
-import "@fontsource-variable/vazirmatn";
-import "@fontsource/markazi-text/500.css";
-import "@fontsource/markazi-text/700.css";
+import "@fontsource-variable/estedad";
+
+
 import "./globals.css";
 import { brand } from "@/lib/brand";
 import SmoothScroll from "@/components/SmoothScroll";

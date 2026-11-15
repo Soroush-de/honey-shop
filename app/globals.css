@@ -1,10 +1,6 @@
 @import "tailwindcss";
 @import "@heroui/styles";
 
-/* font-display: swap — جلوگیری از FOIT (نمایش‌نشدن متن تا لود فونت) */
-@font-face { font-family: "Vazirmatn Variable"; font-display: swap; src: local("Vazirmatn Variable"); }
-@font-face { font-family: "Markazi Text"; font-display: swap; src: local("Markazi Text"); }
-
 @theme inline {
   --color-cream: #fbf4e4;
   --color-cream-2: #f5e8c8;
@@ -13,8 +9,8 @@
   --color-honey-light: #f7d57e;
   --color-brown: #3a2414;
   --color-brown-soft: #6b4a32;
-  --font-sans: "Vazirmatn Variable", system-ui, sans-serif;
-  --font-display: "Markazi Text", "Vazirmatn Variable", serif;
+  --font-sans: "Estedad Variable", system-ui, sans-serif;
+  --font-display: "Estedad Variable", system-ui, sans-serif;
 }
 
 html {
@@ -31,9 +27,10 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* display font — کمی تنگ‌تر از حالت پیش‌فرض، letter-spacing ظریف */
+/* display font — وزن بالاتر برای عنوان‌ها */
 .font-display {
-  letter-spacing: -0.01em;
+  font-variation-settings: "wght" 800;
+  letter-spacing: -0.02em;
 }
 
 /* انتخاب متن با رنگ honey */

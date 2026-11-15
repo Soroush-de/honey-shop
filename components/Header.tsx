@@ -8,6 +8,8 @@ const links = [
   { href: "/#why", label: "فرق کجاست" },
   { href: "/products", label: "محصولات" },
   { href: "/journey", label: "روند تهیه" },
+  { href: "/about", label: "درباره ما" },
+  { href: "/contact", label: "تماس" },
 ];
 
 export default function Header() {

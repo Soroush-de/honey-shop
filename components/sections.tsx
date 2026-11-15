@@ -188,7 +188,7 @@ export function Products() {
             همه‌ی عسل‌ها ←
           </Link>
         </div>
-        <div className="grid gap-8 md:grid-cols-3">
+        <div className="grid grid-cols-2 gap-4 sm:gap-6 md:grid-cols-3">
           {products.map((p, i) => (
             <motion.div
               key={p.slug}
@@ -331,6 +331,8 @@ export function Footer() {
               {[
                 { href: "/products", l: "محصولات" },
                 { href: "/journey", l: "روند تهیه" },
+                { href: "/about", l: "درباره ما" },
+                { href: "/contact", l: "تماس با ما" },
                 { href: "/cart", l: "سبد خرید" },
               ].map((li) => (
                 <li key={li.href}>
@@ -346,8 +348,14 @@ export function Footer() {
           <div>
             <div className="mb-4 text-sm font-medium text-cream/40">تماس</div>
             <ul className="space-y-2.5 text-sm text-cream/70">
-              <li>تلفن: ۰۹۱۲۰۰۰۰۰۰۰</li>
-              <li>اینستاگرام: @elahe.honey</li>
+              <li>
+                <a href="tel:+989123456789" className="hover:text-cream" dir="ltr">۰۹۱۲ ۳۴۵ ۶۷۸۹</a>
+              </li>
+              <li>
+                <a href="https://instagram.com/elahe.honey" target="_blank" rel="noopener" className="hover:text-cream">
+                  @elahe.honey
+                </a>
+              </li>
             </ul>
           </div>
         </div>
