@@ -1,14 +1,8 @@
 import type { Metadata } from "next";
 import Journey from "@/components/journey/Journey";
-import { Footer } from "@/components/sections";
-import { brand } from "@/lib/brand";
+import Footer from "@/components/Footer";
 
-export const metadata: Metadata = {
-  title: "مسیر عسل",
-  description: "از شهدِ گل تا شیشه‌ای روی میز شما؛ سفر عسل را قدم‌به‌قدم ببینید.",
-  alternates: { canonical: "/journey" },
-  openGraph: { url: "/journey" },
-};
+export const metadata: Metadata = { title: "مسیر عسل" };
 
 export default function JourneyPage() {
   return (

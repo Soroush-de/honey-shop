@@ -39,7 +39,7 @@ export default function HoneyJar({
       <rect x="54" y="132" width="92" height="72" rx="10" fill="#fbf4e4" />
       <polygon points="100,140 114,148 114,164 100,172 86,164 86,148" fill="#3a2414" />
       <path d="M100 148c0 0-6 7-6 11a6 6 0 0 0 12 0c0-4-6-11-6-11Z" fill="#e9a21b" />
-      <text x="100" y="196" textAnchor="middle" fontSize="20" fontWeight="700" fill="#3a2414" fontFamily="Markazi Text, serif">{label}</text>
+      <text x="100" y="196" textAnchor="middle" fontSize="20" fontWeight="700" fill="#3a2414" fontFamily="inherit">{label}</text>
       {/* درب */}
       <rect x="40" y="34" width="120" height="34" rx="8" fill={`url(#l${id})`} />
       <path d="M48 44h104M48 52h104" stroke="#3a2414" strokeOpacity=".15" />

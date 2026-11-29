@@ -24,7 +24,7 @@ export default function MobileMenu({ links }: { links: { href: string; label: st
         </svg>
       </button>
       {open && (
-        <nav className="pointer-events-auto absolute inset-x-4 top-[calc(100%+8px)] rounded-3xl bg-cream p-2 shadow-[0_24px_40px_-16px_rgba(58,36,20,.45)]">
+        <nav className="absolute inset-x-4 top-[calc(100%+8px)] rounded-3xl bg-cream p-2 shadow-[0_24px_40px_-16px_rgba(58,36,20,.45)]">
           {links.map((l) => (
             <Link key={l.href} href={l.href} onClick={() => setOpen(false)} className="flex min-h-12 items-center rounded-2xl px-4 font-medium text-brown active:bg-honey-light/50">{l.label}</Link>
           ))}

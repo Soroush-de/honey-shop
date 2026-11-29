@@ -5,14 +5,13 @@ import { priceFor, weights, type Product } from "@/lib/products";
 import { fa } from "@/lib/brand";
 import { toast } from "@/components/Toast";
 
-export default function Buy({ p }: { p: Product }) {
+export default function Buy({ product }: { product: Product }) {
   const [weight, setWeight] = useState<number>(500);
   const [qty, setQty] = useState(1);
-  const price = priceFor(p, weight);
+  const price = priceFor(product, weight);
 
   return (
     <div className="mt-8 space-y-7">
-      {/* انتخاب وزن — دکمه‌های pill بجای Select */}
       <fieldset>
         <legend className="mb-3 text-sm text-brown-soft">وزن بسته</legend>
         <div className="flex flex-wrap gap-2">
@@ -34,7 +33,6 @@ export default function Buy({ p }: { p: Product }) {
         </div>
       </fieldset>
 
-      {/* قیمت — بزرگ و خوانا */}
       <div>
         <span className="font-display text-4xl font-bold">{fa(price * qty)}</span>
         <span className="mr-2 text-sm text-brown-soft">تومان</span>
@@ -43,9 +41,7 @@ export default function Buy({ p }: { p: Product }) {
         )}
       </div>
 
-      {/* تعداد + افزودن */}
       <div className="fixed inset-x-0 bottom-0 z-40 flex items-center justify-between gap-3 bg-cream/95 px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom))] shadow-[0_-12px_30px_-12px_rgba(122,63,12,.35)] backdrop-blur md:static md:z-auto md:justify-start md:gap-4 md:bg-transparent md:p-0 md:shadow-none md:backdrop-blur-none">
-        {/* RTL: + سمت راست (ابتدا)، − سمت چپ (انتها) */}
         <div className="flex items-center gap-1 rounded-full bg-cream-2 p-1" dir="ltr">
           <button
             type="button"
@@ -66,12 +62,12 @@ export default function Buy({ p }: { p: Product }) {
           </button>
         </div>
         <AddButton
-          slug={p.slug}
+          slug={product.slug}
           weight={weight}
           qty={qty}
-          onAdded={() => { setQty(1); toast(`${p.name} به سبد اضافه شد`); }}
+          onAdded={() => { setQty(1); toast(`${product.name} به سبد اضافه شد`); }}
           label="افزودن به سبد"
-          className="flex-1 rounded-full bg-honey px-8 py-3.5 font-medium text-brown shadow-[0_12px_28px_-10px_rgba(201,127,10,.8)] transition-shadow hover:shadow-[0_14px_32px_-10px_rgba(201,127,10,.9)] md:flex-none"
+          className="flex-1 rounded-full bg-honey px-8 py-3.5 font-medium text-brown transition-colors hover:bg-honey-deep md:flex-none"
         />
       </div>
     </div>

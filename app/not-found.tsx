@@ -1,24 +1,23 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Header from "@/components/Header";
-import { Footer } from "@/components/sections";
+import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
-  title: "صفحه پیدا نشد",
-  robots: { index: false, follow: false },
+  title: "صفحه پیدا نشد"
 };
 
 export default function NotFound() {
   return (
     <>
       <Header />
-      <main className="bg-hex relative flex min-h-svh flex-col items-center justify-center px-6 pb-40 pt-36 md:pb-28 md:pt-64">
+      <main className="flex min-h-svh flex-col items-center justify-center px-6 pb-40 pt-10 md:pb-24 md:pt-14">
         <div className="text-center">
           {/* عدد ۴۰۴ با رنگ honey */}
           <p className="font-display text-[8rem] font-bold leading-none text-honey/30 select-none md:text-[12rem]">
             ۴۰۴
           </p>
-          <h1 className="mt-4 font-display text-4xl font-bold text-brown md:text-5xl">
+          <h1 className="mt-4 font-display text-3xl font-bold text-brown md:text-4xl">
             صفحه پیدا نشد
           </h1>
           <p className="mt-4 max-w-sm text-brown-soft">

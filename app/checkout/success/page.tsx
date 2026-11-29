@@ -1,19 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Header from "@/components/Header";
-import { Footer } from "@/components/sections";
+import Footer from "@/components/Footer";
 import { CheckoutBreadcrumb } from "@/components/checkout/CheckoutBreadcrumb";
 
 export const metadata: Metadata = {
-  title: "سفارش ثبت شد",
-  robots: { index: false, follow: false },
+  title: "سفارش ثبت شد"
 };
 
 export default function SuccessPage() {
   return (
     <>
       <Header />
-      <main className="bg-hex relative flex min-h-svh flex-col items-center justify-center pb-40 pt-36 md:pb-28 md:pt-64">
+      <main className="flex min-h-svh flex-col items-center justify-center pb-40 pt-10 md:pb-24 md:pt-14">
         <div className="mx-auto w-full max-w-lg px-6 text-center">
           <CheckoutBreadcrumb step={3} />
 
@@ -24,7 +23,7 @@ export default function SuccessPage() {
             </svg>
           </div>
 
-          <h1 className="mt-8 font-display text-5xl font-bold text-brown md:text-6xl">سفارش ثبت شد!</h1>
+          <h1 className="mt-8 font-display text-3xl font-bold text-brown md:text-4xl">سفارش ثبت شد!</h1>
           <p className="mt-4 text-brown-soft">
             سفارش شما با موفقیت ثبت شد.
             <br />

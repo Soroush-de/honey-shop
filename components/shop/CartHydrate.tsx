@@ -1,18 +1,25 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import { useCart } from "@/lib/cart";
 
-// سبد در localStorage ذخیره می‌شود؛ بعد از mount بارگذاری می‌کنیم تا SSR و کلاینت یکی بمانند.
-export function useCartReady() {
-  const [ready, setReady] = useState(false);
+// سبد در localStorage ذخیره می‌شود و با skipHydration بعد از mount بارگذاری می‌شود.
+export function CartHydrate() {
   useEffect(() => {
-    Promise.resolve(useCart.persist.rehydrate()).then(() => setReady(true));
+    useCart.persist.rehydrate();
   }, []);
-  return ready;
+  return null;
+}
+
+export function useCartReady() {
+  return useSyncExternalStore(
+    (notify) => useCart.persist.onFinishHydration(notify),
+    () => useCart.persist.hasHydrated(),
+    () => false,
+  );
 }
 
 export function useCartCount() {
   const ready = useCartReady();
-  const count = useCart((s) => s.lines.reduce((n, l) => n + l.qty, 0));
+  const count = useCart((state) => state.lines.reduce((sum, line) => sum + line.qty, 0));
   return ready ? count : 0;
 }

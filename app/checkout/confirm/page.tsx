@@ -6,12 +6,12 @@ import { loadPendingOrder, clearPendingOrder, type PendingOrder } from "@/lib/or
 import { fa } from "@/lib/brand";
 import { CheckoutBreadcrumb } from "@/components/checkout/CheckoutBreadcrumb";
 import Header from "@/components/Header";
-import { Footer } from "@/components/sections";
+import Footer from "@/components/Footer";
 import Link from "next/link";
 
 export default function ConfirmPage() {
   const router = useRouter();
-  const { clear } = useCart();
+  const clear = useCart((state) => state.clear);
   const [order, setOrder] = useState<PendingOrder | null>(null);
   const [loading, setLoading] = useState(true);
   const [confirming, setConfirming] = useState(false);
@@ -26,7 +26,6 @@ export default function ConfirmPage() {
   const confirm = () => {
     if (!order || confirming) return;
     setConfirming(true);
-    // ثبت نهایی
     try {
       const history = JSON.parse(localStorage.getItem("elahe-orders") ?? "[]");
       history.unshift(order);
@@ -45,17 +44,16 @@ export default function ConfirmPage() {
   return (
     <>
       <Header />
-      <main className="bg-hex relative min-h-svh pb-40 pt-36 md:pb-28 md:pt-64">
-        <div className="mx-auto max-w-3xl px-6">
+      <main className="min-h-svh pb-40 pt-10 md:pb-24 md:pt-14">
+        <div className="mx-auto max-w-2xl px-6">
           <CheckoutBreadcrumb step={2} />
-          <h1 className="mt-6 mb-10 font-display text-5xl font-bold md:text-6xl">تأیید سفارش</h1>
+          <h1 className="mb-8 mt-6 font-display text-3xl font-bold md:text-4xl">تأیید سفارش</h1>
 
           <div className="space-y-6">
-            {/* اطلاعات ارسال */}
-            <section className="rounded-[28px] bg-cream p-6 shadow-[0_24px_40px_-24px_rgba(122,63,12,.4)]">
+            <section className="rounded-3xl border border-brown/10 bg-white/50 p-6">
               <div className="mb-4 flex items-center justify-between">
                 <h2 className="font-bold text-brown">اطلاعات گیرنده</h2>
-                <Link href="/checkout" className="text-sm text-honey hover:underline">ویرایش</Link>
+                <Link href="/checkout" className="text-sm text-brown-soft underline-offset-4 hover:text-brown hover:underline">ویرایش</Link>
               </div>
               <dl className="grid gap-y-2 text-sm sm:grid-cols-2">
                 <Row label="نام و نام خانوادگی" value={`${info.firstName} ${info.lastName}`} />
@@ -74,8 +72,7 @@ export default function ConfirmPage() {
               </dl>
             </section>
 
-            {/* سبد */}
-            <section className="rounded-[28px] bg-cream p-6 shadow-[0_24px_40px_-24px_rgba(122,63,12,.4)]">
+            <section className="rounded-3xl border border-brown/10 bg-white/50 p-6">
               <h2 className="mb-4 font-bold text-brown">اقلام سفارش</h2>
               <ul className="divide-y divide-brown/8 text-sm">
                 {lines.map((l) => (
@@ -95,20 +92,18 @@ export default function ConfirmPage() {
               <p className="mt-2 text-center text-xs text-brown-soft">هزینه ارسال پس از ثبت سفارش اعلام می‌شود.</p>
             </section>
 
-            {/* شناسه سفارش */}
             <p className="text-center text-xs text-brown-soft">
               شناسه سفارش: <span className="font-mono font-bold" dir="ltr">{id}</span>
             </p>
 
-            {/* دکمه‌ها */}
-            <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-between">
-              <Link href="/checkout" className="flex min-h-12 items-center justify-center rounded-full border border-brown/20 px-6 font-medium text-brown transition-colors hover:bg-cream-2">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+              <button onClick={confirm} disabled={confirming}
+                className="min-h-12 rounded-full bg-honey px-8 font-medium text-brown transition-colors hover:bg-honey-deep disabled:opacity-60">
+                {confirming ? "در حال ثبت…" : "ثبت نهایی سفارش"}
+              </button>
+              <Link href="/checkout" className="flex min-h-12 items-center justify-center whitespace-nowrap rounded-full px-6 font-medium text-brown-soft transition-colors hover:text-brown">
                 بازگشت
               </Link>
-              <button onClick={confirm} disabled={confirming}
-                className="min-h-12 flex-1 rounded-full bg-honey px-8 font-medium text-brown shadow-[0_12px_28px_-10px_rgba(201,127,10,.7)] transition-all hover:shadow-[0_14px_32px_-10px_rgba(201,127,10,.85)] disabled:opacity-60 sm:flex-none">
-                {confirming ? "در حال ثبت…" : "ثبت نهایی سفارش ✓"}
-              </button>
             </div>
           </div>
         </div>
@@ -122,7 +117,7 @@ function Row({ label, value, dir }: { label: string; value: string; dir?: "ltr" 
   return (
     <div>
       <dt className="text-xs text-brown-soft">{label}</dt>
-      <dd className="font-medium text-brown" dir={dir}>{value}</dd>
+      <dd className="text-right font-medium text-brown" dir={dir}>{value}</dd>
     </div>
   );
 }
@@ -131,12 +126,12 @@ function ConfirmSkeleton() {
   return (
     <>
       <Header />
-      <main className="bg-hex relative min-h-svh pb-40 pt-36 md:pb-28 md:pt-64">
-        <div className="mx-auto max-w-3xl animate-pulse space-y-6 px-6">
+      <main className="min-h-svh pb-40 pt-10 md:pb-24 md:pt-14">
+        <div className="mx-auto max-w-2xl animate-pulse space-y-6 px-6">
           <div className="h-4 w-48 rounded-xl bg-brown/10" />
           <div className="h-10 w-64 rounded-2xl bg-brown/10" />
-          <div className="h-48 rounded-[28px] bg-brown/8" />
-          <div className="h-32 rounded-[28px] bg-brown/8" />
+          <div className="h-48 rounded-3xl bg-brown/5" />
+          <div className="h-32 rounded-3xl bg-brown/5" />
         </div>
       </main>
       <Footer />

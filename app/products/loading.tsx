@@ -1,5 +1,5 @@
 import Header from "@/components/Header";
-import { Footer } from "@/components/sections";
+import Footer from "@/components/Footer";
 
 function CardSkeleton() {
   return (
@@ -28,7 +28,7 @@ export default function ProductsLoading() {
   return (
     <>
       <Header />
-      <main className="bg-hex relative min-h-svh pb-28 pt-40 md:pt-64">
+      <main className="min-h-svh pb-24 pt-10 md:pt-14">
         <div className="mx-auto max-w-6xl px-6">
           <div className="animate-pulse">
             <div className="h-10 w-36 rounded-2xl bg-brown/10" />

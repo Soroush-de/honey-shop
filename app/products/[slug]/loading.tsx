@@ -1,11 +1,11 @@
 import Header from "@/components/Header";
-import { Footer } from "@/components/sections";
+import Footer from "@/components/Footer";
 
 export default function ProductLoading() {
   return (
     <>
       <Header />
-      <main className="bg-hex relative min-h-svh pb-28 pt-40 md:pt-64">
+      <main className="min-h-svh pb-24 pt-10 md:pt-14">
         <div className="mx-auto max-w-5xl animate-pulse px-6">
           <div className="grid gap-16 md:grid-cols-2">
             {/* تصویر */}

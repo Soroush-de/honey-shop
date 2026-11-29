@@ -1,91 +1,45 @@
 "use client";
 import { useState } from "react";
 
-type Field = { name: string; label: string; type: string; placeholder: string; rows?: number };
+const MESSAGES_KEY = "elahe-messages";
+const inputClass =
+  "w-full min-h-12 rounded-xl border border-brown/20 bg-white px-4 py-3 text-sm outline-none transition-colors focus:border-honey focus:ring-2 focus:ring-honey/20";
 
-const fields: Field[] = [
-  { name: "name", label: "نام", type: "text", placeholder: "الهه محمدی" },
-  { name: "phone", label: "تلفن", type: "tel", placeholder: "۰۹۱۲ …" },
-  { name: "subject", label: "موضوع", type: "text", placeholder: "سوال درباره سفارش / محصول / …" },
-  { name: "message", label: "پیام", type: "textarea", placeholder: "هر چیزی که می‌خوای بدونم…", rows: 5 },
-];
+function saveMessage(message: Record<string, string>) {
+  const saved = JSON.parse(localStorage.getItem(MESSAGES_KEY) ?? "[]");
+  saved.push({ ...message, createdAt: new Date().toISOString() });
+  localStorage.setItem(MESSAGES_KEY, JSON.stringify(saved));
+}
 
 export default function ContactForm() {
-  const [values, setValues] = useState({ name: "", phone: "", subject: "", message: "" });
   const [sent, setSent] = useState(false);
-  const [loading, setLoading] = useState(false);
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setLoading(true);
-    // شبیه‌سازی ارسال — در نسخه واقعی یک API call اینجا می‌آید
-    await new Promise((r) => setTimeout(r, 900));
-    setLoading(false);
+  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    saveMessage(Object.fromEntries(new FormData(form)) as Record<string, string>);
+    form.reset();
     setSent(true);
-    // ذخیره در localStorage برای مدیر
-    try {
-      const msgs = JSON.parse(localStorage.getItem("elahe-messages") ?? "[]");
-      msgs.push({ ...values, id: Date.now().toString(), createdAt: new Date().toISOString() });
-      localStorage.setItem("elahe-messages", JSON.stringify(msgs));
-    } catch {}
   };
 
-  if (sent) {
-    return (
-      <div className="flex flex-col items-center justify-center gap-4 py-16 text-center">
-        <div className="text-5xl">🍯</div>
-        <h3 className="font-display text-2xl font-bold">پیامتون رسید!</h3>
-        <p className="text-sm text-brown-soft">معمولاً ظرف چند ساعت جواب می‌دم.</p>
-        <button
-          onClick={() => { setSent(false); setValues({ name: "", phone: "", subject: "", message: "" }); }}
-          className="mt-2 text-sm text-honey-deep hover:underline"
-        >
-          ارسال پیام جدید
-        </button>
-      </div>
-    );
-  }
-
   return (
-    <form onSubmit={handleSubmit} className="space-y-5">
-      {fields.map((f) => (
-        <div key={f.name}>
-          <label htmlFor={f.name} className="mb-1.5 block text-sm font-medium">
-            {f.label}
-          </label>
-          {f.type === "textarea" ? (
-            <textarea
-              id={f.name}
-              name={f.name}
-              rows={f.rows ?? 4}
-              placeholder={f.placeholder}
-              required
-              value={values[f.name as keyof typeof values]}
-              onChange={(e) => setValues((v) => ({ ...v, [f.name]: e.target.value }))}
-              className="w-full resize-none rounded-xl border border-brown/15 bg-cream px-4 py-3 text-sm leading-7 outline-none transition-shadow focus:shadow-[0_0_0_2px_rgba(233,162,27,.4)] focus:border-honey/50"
-            />
-          ) : (
-            <input
-              id={f.name}
-              name={f.name}
-              type={f.type}
-              placeholder={f.placeholder}
-              required={f.name !== "phone"}
-              dir={f.type === "tel" ? "ltr" : undefined}
-              value={values[f.name as keyof typeof values]}
-              onChange={(e) => setValues((v) => ({ ...v, [f.name]: e.target.value }))}
-              className="w-full rounded-xl border border-brown/15 bg-cream px-4 py-3 text-sm outline-none transition-shadow focus:shadow-[0_0_0_2px_rgba(233,162,27,.4)] focus:border-honey/50"
-            />
-          )}
-        </div>
-      ))}
-      <button
-        type="submit"
-        disabled={loading}
-        className="w-full rounded-xl bg-brown py-3.5 font-medium text-cream shadow-[0_12px_28px_-10px_rgba(58,36,20,.7)] transition-all hover:-translate-y-0.5 hover:shadow-[0_16px_32px_-10px_rgba(58,36,20,.8)] disabled:opacity-60 disabled:translate-y-0"
-      >
-        {loading ? "در حال ارسال…" : "ارسال پیام"}
+    <form onSubmit={handleSubmit} onChange={() => setSent(false)} className="space-y-5">
+      <div>
+        <label htmlFor="name" className="mb-1.5 block text-sm font-medium">نام</label>
+        <input id="name" name="name" required className={inputClass} />
+      </div>
+      <div>
+        <label htmlFor="phone" className="mb-1.5 block text-sm font-medium">تلفن (اختیاری)</label>
+        <input id="phone" name="phone" type="tel" dir="ltr" className={inputClass} />
+      </div>
+      <div>
+        <label htmlFor="message" className="mb-1.5 block text-sm font-medium">پیام</label>
+        <textarea id="message" name="message" rows={5} required className={`${inputClass} resize-none`} />
+      </div>
+      <button type="submit" className="min-h-12 w-full rounded-full bg-brown font-medium text-cream transition-colors hover:bg-brown-soft">
+        ارسال
       </button>
+      {sent && <p role="status" className="text-center text-sm text-brown-soft">پیام ذخیره شد.</p>}
     </form>
   );
 }

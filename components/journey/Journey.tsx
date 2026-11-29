@@ -3,7 +3,6 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useMotionValueEvent, useScroll, useSpring, type Variants } from "framer-motion";
-import DripEdge from "../DripEdge";
 import Logo from "../Logo";
 import Bee from "../Bee";
 import { fa } from "@/lib/brand";
@@ -187,7 +186,6 @@ export default function Journey({ photos = {} }: { photos?: Record<string, strin
       <main>
         {/* مقدمه */}
         <section className="snap-sec relative flex h-svh items-center justify-center overflow-hidden text-center">
-          <div className="absolute inset-x-0 top-0"><DripEdge fill="honey" animated /></div>
           <div className="bg-hex pointer-events-none absolute inset-0 [mask-image:radial-gradient(circle_at_50%_55%,black,transparent_70%)]" aria-hidden />
           <motion.div initial="out" animate="in" variants={stagger} className="relative px-6 pt-10">
             <motion.h1 variants={item} className="font-display text-7xl font-bold md:text-9xl">مسیر <span className="text-honey-deep">عسل</span></motion.h1>

@@ -1,22 +1,30 @@
 "use client";
 import { useState } from "react";
-import { motion } from "framer-motion";
 import { useCart } from "@/lib/cart";
 
-export default function AddButton({ slug, weight, qty = 1, className = "", label = "افزودن", onAdded }: {
-  slug: string; weight: number; qty?: number; className?: string; label?: string; onAdded?: () => void;
-}) {
-  const add = useCart((s) => s.add);
-  const [done, setDone] = useState(false);
+type Props = {
+  slug: string;
+  weight: number;
+  qty: number;
+  label: string;
+  className?: string;
+  onAdded?: () => void;
+};
+
+export default function AddButton({ slug, weight, qty, label, className = "", onAdded }: Props) {
+  const add = useCart((state) => state.add);
+  const [added, setAdded] = useState(false);
+
+  const handleClick = () => {
+    add(slug, weight, qty);
+    onAdded?.();
+    setAdded(true);
+    setTimeout(() => setAdded(false), 1400);
+  };
+
   return (
-    <motion.button type="button" whileTap={{ scale: 0.92 }} className={`min-h-11 ${className}`}
-      onClick={() => {
-        add(slug, weight, qty);
-        setDone(true);
-        onAdded?.();
-        setTimeout(() => setDone(false), 1400);
-      }}>
-      {done ? "اضافه شد ✓" : label}
-    </motion.button>
+    <button type="button" onClick={handleClick} className={`min-h-11 ${className}`}>
+      {added ? "اضافه شد ✓" : label}
+    </button>
   );
 }
